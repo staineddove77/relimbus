@@ -1,0 +1,204 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Re::Limbus Ruleset - ReLimbus</title>
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <!-- For MathJax -->
+              <script defer=""
+              src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+              type="text/javascript"></script>
+      </head>
+  <body>
+          
+          <div class="nav">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./ruleset.html">Ruleset</a></li>
+            <li><a href="./statuses.html">Statuses</a></li>
+          </div>
+            <header id="title-block-header">
+      <h1 class="title">Re::Limbus Ruleset</h1>
+          </header>
+        <h1 id="core-changes">Core Changes</h1>
+        <h2 id="decision-making">Decision Making</h2>
+        <p>There is now a shared Deck where all IDs' Skills are placed.
+        By default IDs provide a Basic Attack, a Basic Defense and two
+        other Skills for a total of 24 Skills in the Deck from 6
+        IDs.</p>
+        <p>At the start of the turn, draw 7 Skills and gain 7 Starlight,
+        which may be spent on Skills to be used. Skills can then be
+        placed on a Dashboard.</p>
+        <ul>
+        <li>The Dashboard is divided into the top and bottom halves, and
+        horizontally divided into slots, where player and enemy Skills
+        are placed respectively.</li>
+        <li>Enemy Skills have a target by default, but are redirected to
+        the Skill below them on the Dashboard if the player places a
+        Skill there.</li>
+        <li>Player Skills placed on a slot of the Dashboard will attack
+        the foremost enemy on the field by default if it goes
+        unopposed.</li>
+        </ul>
+        <p>Furthermore, once per turn, if a Sinner is being targeted by
+        an enemy Skill, they may respond to it using their Basic Attack
+        or Defense for its Starlight cost. This is labelled the Free
+        Skill of the turn.</p>
+        <h2 id="attack-defense-behavior">Attack &amp; Defense
+        Behavior</h2>
+        <h3 id="unopposed-attacks">Unopposed Attacks</h3>
+        <p>Attacks no longer have cumulative value. Instead each Coin
+        does its own individual hit.</p>
+        <p>Enemy Skills can have more than one target via subtargeting,
+        which instead targets other slots on the Dashboard.</p>
+        <h3 id="attacks-vs-attacks">Attacks vs Attacks</h3>
+        <p>When two Attacks are on the same slot, they enter a
+        Clash.</p>
+        <ul>
+        <li>Whenever two Attacks are clashing, they roll a single Coin
+        instead of all Coins.</li>
+        <li>Clashes are decided in a best of three. The winner of the
+        clash attacks first with a +50% bonus, and the loser attacks
+        with a -50% loss.</li>
+        </ul>
+        <h3 id="attacks-vs-defenses">Attacks vs Defenses</h3>
+        <p>When a Defense is slotted against an enemy Attack, be it as
+        the main target or when part of the subtargets of a separate
+        Attack, the Defense is used against it. A Defense can be reused
+        against all incoming attacks against its slot.</p>
+        <ul>
+        <li>Blocks and Evades roll against every hit of an attack.
+        (TODO: maybe better roles for block vs evade)
+        <ul>
+        <li>Blocks reduce incoming damage by its roll (as though the
+        enemy had Power down).</li>
+        <li>Evades negate hits if they roll equal or above the hit
+        they're reacting to, and otherwise let attacks go through.</li>
+        </ul></li>
+        <li>Counters work just like in vanilla, with the exception that
+        they're reusable</li>
+        </ul>
+        <h2 id="sanity-points">Sanity Points</h2>
+        <p>SP now ranges between -100 and 100. SP does not affect heads
+        chance but can be spent by EGO Skills or certain unit abilities
+        just fine. If an unit's current HP% is equal or below (-SP),
+        they will Panic next turn (this will be shown with a blue
+        Stagger-like bar).</p>
+        <p>SP is gained:</p>
+        <ul>
+        <li>On turn end (+5).</li>
+        <li>After a clash (+10).</li>
+        <li>Using a Defense (+5, counts reuses).</li>
+        <li>On enemy kill (+10).</li>
+        <li>Other special conditons specific to the ID.</li>
+        </ul>
+        <p>SP is lost:</p>
+        <ul>
+        <li>On ally death (-10).</li>
+        </ul>
+        <h2 id="sin-resources-egos-and-sin-passives">Sin Resources, EGOs
+        and Sin Passives</h2>
+        <p>On Combat Start, for each selected Skill on the Dashboard,
+        generate 1 Sin Resource of its Sin Affinity.</p>
+        <p>Alterations to Sin Resources and EGO Skills:</p>
+        <ul>
+        <li>Each Sinner carries their Base EGO as well as three other
+        EGO Skills (there's no Risk Rank restriction unlike
+        vanilla).</li>
+        <li>EGO Skills do not cost Starlight to use.</li>
+        <li>Any spent Sin Resources are not considered as such for Sin
+        Passives until turn end.</li>
+        <li>Sin Resource overlaps between EGOs used do not spend more
+        resources - instead, whichever requirement is higher is the one
+        that has to be paid (e.g. Forest of the Flames and Capote
+        Ishmael only pay 3 Wrath instead of 5).</li>
+        </ul>
+        <p>Some EGO Skills and Passives have an X Wildcard cost, which
+        indicates the player needs a combination of X Sin Resources from
+        the other mentioned Sin Resources on top of the other
+        requirements. For example, a Passive that needs 2 Wrath 2 Lust 2
+        Wildcard will demand at least 2 Wrath, 2 Lust and then a
+        combination of 2 resources from Wrath and/or Lust (e.g. 4 Wrath
+        2 Lust, 2 Wrath 4 Lust, 3 Wrath 3 Lust).</p>
+        <h2 id="durante">Durante</h2>
+        <p>Dante gains 3 uses to be spent on one of the following
+        abilities for an encounter. They cannot use the same ability
+        twice in an encounter:</p>
+        <ul>
+        <li>Pigritia: halve enemy speed for this turn. Select a number
+        of Skills on hand to Retain until used.</li>
+        <li>Superbia: select an EGO Skill. It does not cost SP or EGO
+        Resources this turn. Gain 4/3/2/1 Starlight if the selected
+        Skill is a ZAYIN/TETH/HE/WAW.</li>
+        <li>Morostasis: for this turn, all units ignore Clash Power
+        modifiers.</li>
+        <li>Irae: select a Sinner. For this turn, they cannot drop below
+        1 HP, cannot Stagger and gain 200 <a
+        href="/statuses.html#Might">Might</a>.</li>
+        <li>Luxuria: for this turn, all units always roll heads on their
+        Coins.</li>
+        </ul>
+        <h2 id="damage-formula">Damage Formula</h2>
+        <p>The damage formula now looks as follows:</p>
+        <p><span class="math inline">\(Damage\ =\ (Base\ Power\ +\ Base\
+        Damage)\ \times\ B\ \times\ D\ \times\ R\ \times\ X\)</span></p>
+        <p>Where:</p>
+        <ul>
+        <li><strong>Base Power</strong>, calculated from tossing a Coin
+        for the attack.</li>
+        <li><strong>Base Damage</strong>: provided by certain effects as
+        a modifier purely additive over Base Power.</li>
+        <li><strong>B</strong>ase Multiplier: additive over all
+        modifiers that come from a Sinner's ID and EGOs (see stuff like
+        EGO passives granting +% damage or the IDs themselves offering a
+        percentile modifier).</li>
+        <li><strong>D</strong>ynamics: additive over all modifiers that
+        are intended to apply outside of a specific kit (for example,
+        Damage Up, Damage Down, Fragility, Protection).</li>
+        <li><strong>R</strong>esitances: the product of the target's
+        Resistances together.</li>
+        <li>E<strong>X</strong>tra: <em>multiplicative</em> over other
+        modifiers like Resonance, damage mitigation or increment from
+        clashing or any unique damage modifiers specific to a boss or a
+        playable unit.</li>
+        </ul>
+        <h2 id="other-quality-of-life-changes">Other Quality of Life
+        Changes</h2>
+        <ul>
+        <li>Resonance has been changed so that, per each Skill that
+        participates in it past the first, all Skills that participate
+        in it deal +3% more damage and take -1.5% less damage.</li>
+        <li>Skills do not have Offense Level, but instead a Base Damage
+        modifier to improve the damage of lower coined Skills.</li>
+        <li>Clash Power Up/Down now only provides a clash difference
+        every 3 stack difference.</li>
+        <li>Turn 1 mulligan, may be repeated as often as desired.</li>
+        <li>Aggro is now a regular buff instead of a Slot modifier. It
+        makes the unit count as if it were present (Aggro) more times,
+        adding bias towards random chance targeting.</li>
+        </ul>
+        <h1 id="teambuilding">Teambuilding</h1>
+        <h2 id="support-passive">Support Passive</h2>
+        <p>After selecting the 6 Sinners to be deployed, the next 6
+        Sinners selected become Supports in the same order they were
+        selected (e.g. the first deployed Sinner has the first Support
+        attached to them, the second deployed Sinner has the second
+        Support, and so on). The Support then provides to said deployed
+        ally their Support Passive.</p>
+        <p>To be determined: potentially, Support allies may be deployed
+        once the fronting Sinner is dead.</p>
+        <h2 id="lenses">Lenses</h2>
+        <p>Lenses are also passives that can be equipped that do not
+        belong to any specific ID. No two deployed Sinners can carry the
+        same Lens. The following</p>
+        <ul>
+        <li>???: on turn end, recover 10 SP if this unit did not use any
+        Skills this turn.</li>
+        <li>???: on turn start, if this unit only used a Basic Skill
+        last turn, draw one non-Basic Skill this turn.</li>
+        <li>Polymorph: grants the Polymorph tag to this Sinner, which
+        makes it count as though it had all possible Tags.</li>
+        <li>TODO: make up more lowkey</li>
+        </ul>
+        <footer class="footer">
+    </footer>
+  </body>
+</html>

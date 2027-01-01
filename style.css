@@ -415,3 +415,13 @@ hr {
   background: var(--bar-color);
   border-radius: 1px;
 }
+
+.anchor-link {
+  position: relative;
+  left: -1em;
+  display: hidden;
+}
+
+h1:hover > .anchor-link, h2:hover > .anchor-link, h3:hover > .anchor-link {
+  display: inline-block;
+}
