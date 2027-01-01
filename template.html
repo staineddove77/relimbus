@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <title>$title$ - ReLimbus</title>
+    <link rel="stylesheet" href="style.css" type="text/css">
+    <!-- For MathJax -->
+    $for(header-includes)$
+    $header-includes$
+    $endfor$
+    $if(math)$
+      $math$
+    $endif$
+  </head>
+  <body>
+    $for(include-before)$
+      $include-before$
+    $endfor$
+    $if(hide-preamble)$
+    <!-- hack to retain same top margin with and without title -->
+    <header id="title-block-header">
+      <h1 class="title"></h1>
+    </header>
+    $else$
+    <header id="title-block-header">
+      <h1 class="title">$title$</h1>
+      $if(subtitle)$
+      <p class="subtitle">$subtitle$</p>
+      $endif$
+    </header>
+    $endif$
+    $body$
+    $for(include-after)$
+      $include-after$
+    $endfor$
+    <footer class="footer">
+    </footer>
+  </body>
+</html>
